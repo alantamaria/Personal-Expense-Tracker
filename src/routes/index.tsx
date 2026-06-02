@@ -122,6 +122,10 @@ function Index() {
           )}
         </section>
 
+        <section className="rounded-lg border bg-card p-4">
+          <CategoryChart expenses={filtered} />
+        </section>
+
         <ExpenseList expenses={filtered} onEdit={openEdit} onDelete={handleDelete} />
       </main>
     </div>
