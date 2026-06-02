@@ -15,6 +15,7 @@ import { ExpenseForm } from "@/components/ExpenseForm";
 import { ExpenseList } from "@/components/ExpenseList";
 import { ExpenseFilters, emptyFilters, type Filters } from "@/components/ExpenseFilters";
 import { MonthlySummary } from "@/components/MonthlySummary";
+import { CategoryChart } from "@/components/CategoryChart";
 import { loadExpenses, saveExpenses, type Expense } from "@/lib/expenses";
 
 export const Route = createFileRoute("/")({
@@ -119,6 +120,10 @@ function Index() {
           {invalidRange && (
             <p className="text-sm text-destructive mt-2">“From” date must be before “To” date.</p>
           )}
+        </section>
+
+        <section className="rounded-lg border bg-card p-4">
+          <CategoryChart expenses={filtered} />
         </section>
 
         <ExpenseList expenses={filtered} onEdit={openEdit} onDelete={handleDelete} />
